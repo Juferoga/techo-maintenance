@@ -1,0 +1,81 @@
+server:
+  port: ${PORT:8203}
+
+spring:
+  application:
+    name: maintenance
+  web:
+    resources:
+      add-mappings: false
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:techo}?currentSchema=${DB_SCHEMA:maintenance}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 5000
+      initialization-fail-timeout: -1
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        boot:
+          allow_jdbc_metadata_access: false
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      discovery:
+        enabled: false
+      path-mapping:
+        prometheus: metrics
+      exposure:
+        include: health,prometheus
+  health:
+    defaults:
+      enabled: false
+    ping:
+      enabled: true
+
+logging:
+  structured:
+    format:
+      console: logstash
+  level:
+    org.springframework.web.servlet.PageNotFound: error
+
+techo:
+  contracts:
+    url: ${CONTRACTS_URL}
+    connect-timeout: 1s
+    read-timeout: 2s
+    max-attempts: 3
+    initial-backoff: 200ms
+    window-size: 10
+    minimum-calls: 6
+    failure-rate: 50
+    open-duration: 10s
+  storage:
+    endpoint: ${S3_ENDPOINT:}
+    public-endpoint: ${S3_PUBLIC_ENDPOINT:}
+    bucket: ${S3_BUCKET}
+    region: ${AWS_REGION:us-east-1}
+    access-key: ${S3_ACCESS_KEY:}
+    secret-key: ${S3_SECRET_KEY:}
+    upload-lifetime: 15m
+    download-lifetime: 15m
+  events:
+    publisher: ${EVENT_PUBLISHER}
+    routes-file: ${EVENT_ROUTES_FILE:}
+    region: ${AWS_REGION:us-east-1}
+    sqs-endpoint: ${SQS_ENDPOINT:}
+    topic-arn: ${SNS_TOPIC_ARN:}
+    queue-urls:
+      - ${QUEUE_NOTIFICATIONS_URL:}
+    relay-enabled: true
+    relay-delay: 2s
+    relay-batch-size: 20

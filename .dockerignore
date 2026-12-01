@@ -1,0 +1,8 @@
+*
+!pom.xml
+!src/main/**/*.java
+!src/main/resources/application.yml
+!src/test/**/*.java
+!src/test/resources/**
+!eventos/rutas.json
+!openapi/openapi.yaml

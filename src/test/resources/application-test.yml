@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:maintenance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        boot:
+          allow_jdbc_metadata_access: true
+
+techo:
+  contracts:
+    url: http://contracts.test
+  storage:
+    endpoint: http://s3.test
+    public-endpoint: https://files.test
+    bucket: techo-files
+    access-key: test-key
+    secret-key: test-secret
+  events:
+    publisher: sqs-routes
+    routes-file: eventos/rutas.json
+    queue-urls:
+      - http://queue.test/000000000000/techo-notification-events
+    relay-enabled: false
